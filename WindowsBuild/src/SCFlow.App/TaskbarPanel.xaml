@@ -1,0 +1,33 @@
+<Window x:Class="SCFlow.App.TaskbarPanel"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ctl="clr-namespace:SCFlow.App.Controls"
+        Title="SC Flow taskbar panel" Width="320" Height="136"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize"
+        ShowInTaskbar="False" ShowActivated="False" Topmost="True" Focusable="False"
+        Foreground="{DynamicResource Sc.Text}" FontFamily="{StaticResource Sc.Font}" FontSize="13.5">
+    <Border CornerRadius="12" Background="{DynamicResource Sc.Card}" BorderBrush="{DynamicResource Sc.OutlineVariant}" BorderThickness="1" Padding="16,12">
+        <DockPanel>
+            <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0" Visibility="{Binding HasVolume, Converter={StaticResource BoolToVis}}">
+                <TextBlock DockPanel.Dock="Left" Text="Headphone volume" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Volume}" VerticalAlignment="Center" Margin="10,0,0,0" MinWidth="18" TextAlignment="Right" />
+                <Slider x:Name="VolumeSlider" Minimum="0" Maximum="{Binding VolumeMax}" Value="{Binding Volume}" IsSnapToTickEnabled="True" TickFrequency="1"
+                        IsMoveToPointEnabled="True" VerticalAlignment="Center" AutomationProperties.Name="Headphone volume" />
+            </DockPanel>
+            <TextBlock DockPanel.Dock="Bottom" Text="These headphones don't offer volume control." Style="{StaticResource Caption}" Margin="0,8,0,0"
+                       Visibility="{Binding NoVolume, Converter={StaticResource BoolToVis}}" />
+
+            <ctl:DeviceVisual DockPanel.Dock="Left" Width="72" Margin="0,0,14,0" Kind="{Binding DeviceKind}" BodyColor="{Binding DeviceColor}"
+                              StillPath="{Binding SonyImagePath}" IsActive="False" />
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{Binding HeaderTitle}" FontWeight="SemiBold" FontSize="16" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="Not connected" Style="{StaticResource Caption}" Margin="0,4,0,0"
+                           Visibility="{Binding IsDisconnected, Converter={StaticResource BoolToVis}}" />
+                <StackPanel Visibility="{Binding IsConnected, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{Binding BatteryText}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding NoiseControlText}" Style="{StaticResource Caption}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </StackPanel>
+        </DockPanel>
+    </Border>
+</Window>

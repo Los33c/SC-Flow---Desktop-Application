@@ -1,0 +1,16 @@
+# Build output
+bin/
+obj/
+Dist/
+TestResults/
+
+# Editor and user files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Windows
+Thumbs.db
+desktop.ini

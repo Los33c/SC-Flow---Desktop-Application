@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SCFlow.App/SCFlow.App.csproj" />
+    <Project Path="src/SCFlow.Widgets/SCFlow.Widgets.csproj" />
+  </Folder>
+  <Folder Name="/shared/">
+    <Project Path="../Shared/src/SCFlow.Protocol/SCFlow.Protocol.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="../Shared/tests/SCFlow.Protocol.Tests/SCFlow.Protocol.Tests.csproj" />
+    <Project Path="tests/SCFlow.Widgets.Tests/SCFlow.Widgets.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,5 @@
+<Project>
+
+  <Import Project="..\Shared\Directory.Build.props" />
+
+</Project>

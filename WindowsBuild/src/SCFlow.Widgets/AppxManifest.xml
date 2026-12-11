@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+         xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap uap3 com rescap">
+  <Identity Name="SCFlow.Widgets" Publisher="CN=SCFlow" Version="1.0.0.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>SC Flow widgets</DisplayName>
+    <PublisherDisplayName>SC Flow</PublisherDisplayName>
+    <Logo>Assets\Logo150.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26100.0" />
+    <PackageDependency Name="Microsoft.WindowsAppRuntime.2" MinVersion="2.6.4.0"
+                       Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+  <Applications>
+    <Application Id="App" Executable="SCFlow.Widgets.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="SC Flow" Description="Headphone controls on the Widgets board" BackgroundColor="transparent"
+                          Square150x150Logo="Assets\Logo150.png" Square44x44Logo="Assets\Logo44.png" AppListEntry="none" />
+      <Extensions>
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:ExeServer Executable="SCFlow.Widgets.exe" Arguments="-RegisterProcessAsComServer" DisplayName="SC Flow widgets">
+              <com:Class Id="6B0B1F0E-7C55-4B0B-9C3D-5C1F0A7E2D41" DisplayName="SC Flow widget provider" />
+            </com:ExeServer>
+          </com:ComServer>
+        </com:Extension>
+        <uap3:Extension Category="windows.appExtension">
+          <uap3:AppExtension Name="com.microsoft.windows.widgets" DisplayName="SC Flow" Id="SCFlow" PublicFolder="Public">
+            <uap3:Properties>
+              <WidgetProvider>
+                <ProviderIcons>
+                  <Icon Path="Assets\Logo44.png" />
+                </ProviderIcons>
+                <Activation>
+                  <CreateInstance ClassId="6B0B1F0E-7C55-4B0B-9C3D-5C1F0A7E2D41" />
+                </Activation>
+                <Definitions>
+                  <Definition Id="SCFlow_Headphones" DisplayName="Headphones" AllowMultiple="true" IsCustomizable="true"
+                              Description="Battery, noise control, volume and playback for one of your headphones. Pin one per headset.">
+                    <Capabilities>
+                      <Capability><Size Name="small" /></Capability>
+                      <Capability><Size Name="medium" /></Capability>
+                      <Capability><Size Name="large" /></Capability>
+                    </Capabilities>
+                    <ThemeResources>
+                      <Icons>
+                        <Icon Path="Assets\Logo44.png" />
+                      </Icons>
+                      <Screenshots>
+                        <Screenshot Path="Assets\Preview.png" DisplayAltText="Headphone battery, noise control, volume and playback buttons" />
+                      </Screenshots>
+                      <DarkMode />
+                      <LightMode />
+                    </ThemeResources>
+                  </Definition>
+                </Definitions>
+              </WidgetProvider>
+            </uap3:Properties>
+          </uap3:AppExtension>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>
